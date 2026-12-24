@@ -12,8 +12,8 @@ Official set: 1,899 questions plus 3,413 follow-ups, which makes 5,312 scored an
 
 | Model | Size | Right | Score |
 |---|---|---|---|
-| [Digby Dart 1](https://cql.ca/digby-dart-1) | ~40B (est.)* | 3,259 / 5,312 | **61.4%** |
-| [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 552B MoE | — | in progress |
+| [Digby Dart 1](https://cql.ca/digby-dart-1) | ~40B (est.)* | 3,281 / 5,312 | 61.8% |
+| [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 552B MoE | 5,049 / 5,312 | 95.0% |
 | [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | 30B dense | — | in progress |
 
 \* Not published. Estimated from its 37.26 GiB of FP8 weights, at one byte per weight.
@@ -24,11 +24,11 @@ A category's score is its right answers divided by all of its answers, follow-up
 
 | Category | Questions | Answers | Digby Dart 1 | DeepSeek V4.1 Flash 1214 | Muse Glimmer 1.5 |
 |---|---|---|---|---|---|
-| Reading filings | 349 | 1,082 | 92.4% | — | — |
-| Personal finance | 300 | 780 | 72.7% | — | — |
-| Deals & valuation | 600 | 1,800 | 46.7% | — | — |
-| Debt & credit | 330 | 930 | 64.0% | — | — |
-| Accounting & financial statements | 320 | 720 | 35.6% | — | — |
+| Reading filings | 349 | 1,082 | 93.9% | 95.2% | — |
+| Personal finance | 300 | 780 | 72.7% | 99.4% | — |
+| Deals & valuation | 600 | 1,800 | 46.7% | 91.4% | — |
+| Debt & credit | 330 | 930 | 64.0% | 97.2% | — |
+| Accounting & financial statements | 320 | 720 | 36.4% | 96.5% | — |
 
 ## About the benchmark
 
@@ -40,7 +40,8 @@ A category's score is its right answers divided by all of its answers, follow-up
   pages from FinQA and ConvFinQA.
 - **Tools:** models can run Python up to 5 times for each answer.
 - **Scoring:** one numeric answer per question, checked against a fixed key. Generated
-  questions must be within 0.1%; filing questions within 1%. There is no judge model.
+  questions must be within 0.1%, or closer for some; filing questions within 1%. Where a
+  question can fairly be read more than one way, each reading counts. There is no judge model.
 - **Fixed set:** every model gets the same questions in the same order.
 
 ## Limits
@@ -50,13 +51,15 @@ A category's score is its right answers divided by all of its answers, follow-up
   NVFP4 + DFlash-2. Scores at full precision, or through another provider, may differ.
 - **One run per model:** each score comes from a single pass over the set, so a second run
   could land a little higher or lower.
-- **Little room at the top:** large models score above 90%, so v1.0 separates them poorly.
+- **Little room at the top:** the one large model tested scored 95.0%, so v1.0 is poor at
+  separating models of that size.
 - **Public filing pages:** the FinQA and ConvFinQA pages have been public since 2021 and 2022,
-  so models may have seen them in training. Pages with wrong upstream keys were removed, but
-  others could still hold errors.
+  so models may have seen them in training. Questions with wrong upstream keys were removed or
+  had their keys corrected, but others could still hold errors.
 - **Re-asked questions:** 14 Digby Dart 1 questions were asked again after a fix to how the
   runner handles code written as tool-call text. The other models ran with the fix from the
-  start.
+  start. 7 DeepSeek V4.1 Flash 1214 answers were blank because the connection was dropped, so those
+  were asked again and the new answers scored, right or wrong.
 
 ## Acknowledgements
 
