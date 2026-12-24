@@ -1,4 +1,4 @@
-# ProForma-Bench
+# ProForma-Bench v1.0
 
 ProForma-Bench measures how well language models handle pro forma corporate finance and
 personal finance calculations. Every question has one numeric answer that is checked
@@ -10,9 +10,9 @@ Official set: 1,899 questions plus 3,413 follow-ups, which makes 5,312 scored an
 
 | Model | Right | Score |
 |---|---|---|
-| Digby Dart 1 | 3,259 / 5,312 | **61.4%** |
-| DeepSeek V4.1 Flash 1214 | — | in progress |
-| Muse Glimmer 1.5 | — | in progress |
+| [Digby Dart 1](https://cql.ca/digby-dart-1) | 3,259 / 5,312 | **61.4%** |
+| [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | — | in progress |
+| [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | — | in progress |
 
 ## Results by category
 
@@ -41,6 +41,6 @@ A category's score is its right answers divided by all of its answers, follow-up
 
 ## Acknowledgements
 
-Thanks to [CQL](https://cql.ca) for the API credits used to run these models. CQL did not request or sponsor this benchmark and is not involved in it.
+Thanks to [Canada Quant Labs](https://cql.ca) (CQL) for the API credits used to run these models. CQL did not request or sponsor this benchmark and is not involved in it.
 
 The filings questions are built on pages from [FinQA](https://github.com/czyssrs/FinQA) (Chen et al., 2021) and [ConvFinQA](https://github.com/czyssrs/ConvFinQA) (Chen et al., 2022), both released under the MIT License. Their authors are not involved in this benchmark.
