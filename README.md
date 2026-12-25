@@ -66,6 +66,6 @@ A category's score is its right answers divided by all of its answers, follow-up
 
 ## Acknowledgements
 
-Thanks to [Canada Quant Labs](https://cql.ca) (CQL) for the API credits used to run these models. CQL did not request or sponsor this benchmark and is not involved in it.
+Thanks to [Canada Quant Labs](https://cql.ca) (CQL) for the API credits used to run Digby Dart 1, Muse Glimmer 1.5, and DeepSeek V4.1 Flash 1214. CQL did not request or sponsor this benchmark and is not involved in it.
 
 The filings questions are built on pages from [FinQA](https://github.com/czyssrs/FinQA) (Chen et al., 2021) and [ConvFinQA](https://github.com/czyssrs/ConvFinQA) (Chen et al., 2022), both released under the MIT License. Their authors are not involved in this benchmark.
