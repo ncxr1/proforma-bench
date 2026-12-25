@@ -13,8 +13,11 @@ Official set: 1,899 questions plus 3,413 follow-ups, which makes 5,312 scored an
 | Model | Size | Right | Score |
 |---|---|---|---|
 | [Digby Dart 1](https://cql.ca/digby-dart-1) | ~40B (est.)* | 3,281 / 5,312 | 61.8% |
-| [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 552B MoE | 5,049 / 5,312 | 95.0% |
 | [Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | 30B dense | — | in progress |
+| [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | 26B MoE | — | in progress |
+| [Qwen4 35B A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 35B MoE | — | in progress |
+| [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 552B MoE | 5,049 / 5,312 | 95.0% |
+
 
 \* Not published. Estimated from its 37.26 GiB of FP8 weights, at one byte per weight.
 
@@ -22,13 +25,13 @@ Official set: 1,899 questions plus 3,413 follow-ups, which makes 5,312 scored an
 
 A category's score is its right answers divided by all of its answers, follow-ups included.
 
-| Category | Questions | Answers | Digby Dart 1 | DeepSeek V4.1 Flash 1214 | Muse Glimmer 1.5 |
-|---|---|---|---|---|---|
-| Reading filings | 349 | 1,082 | 93.9% | 95.2% | — |
-| Personal finance | 300 | 780 | 72.7% | 99.4% | — |
-| Deals & valuation | 600 | 1,800 | 46.7% | 91.4% | — |
-| Debt & credit | 330 | 930 | 64.0% | 97.2% | — |
-| Accounting & financial statements | 320 | 720 | 36.4% | 96.5% | — |
+| Category | Questions | Answers | Digby Dart 1 | Muse Glimmer 1.5 | Inkling 2 Mini | Qwen4 35B A3B | DeepSeek V4.1 Flash 1214 |
+|---|---|---|---|---|---|---|---|
+| Reading filings | 349 | 1,082 | 93.9% | — | — | — | 95.2% |
+| Personal finance | 300 | 780 | 72.7% | — | — | — | 99.4% |
+| Deals & valuation | 600 | 1,800 | 46.7% | — | — | — | 91.4% |
+| Debt & credit | 330 | 930 | 64.0% | — | — | — | 97.2% |
+| Accounting & financial statements | 320 | 720 | 36.4% | — | — | — | 96.5% |
 
 ## About the benchmark
 
